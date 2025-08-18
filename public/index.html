@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cajero Automático</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-sm">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Cajero Automático</h1>
+        <div class="mb-4">
+            <label for="monto" class="block text-gray-700 font-medium mb-2">Monto a Retirar:</label>
+            <input type="number" id="monto" placeholder="Ej: 150" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div class="flex justify-center mb-6">
+            <button id="retirar-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">Retirar Dinero</button>
+        </div>
+        <div id="resultado" class="text-gray-800 p-4 bg-gray-200 rounded-lg hidden">
+        </div>
+        <div id="error-msg" class="text-red-600 p-4 bg-red-100 rounded-lg mt-4 hidden">
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const botonRetirar = document.getElementById('retirar-btn');
+            const inputMonto = document.getElementById('monto');
+            const resultadoDiv = document.getElementById('resultado');
+            const errorDiv = document.getElementById('error-msg');
+
+            botonRetirar.addEventListener('click', () => {
+                const monto = parseInt(inputMonto.value, 10);
+                if (isNaN(monto) || monto <= 0 || monto % 10 !== 0) {
+                    mostrarError('El monto debe ser un número entero positivo, múltiplo de 10.');
+                    return;
+                }
+                const resultado = calcularBilletes(monto);
+                mostrarResultado(resultado);
+            });
+
+            function calcularBilletes(monto) {
+                let billetes = {};
+                let restante = monto;
+                const valores = [2000, 1000, 500, 200, 100, 50];
+                valores.forEach(valor => {
+                    billetes[valor] = Math.floor(restante / valor);
+                    restante %= valor;
+                });
+                return billetes;
+            }
+
+            function mostrarResultado(billetes) {
+                errorDiv.classList.add('hidden');
+                resultadoDiv.classList.remove('hidden');
+                let html = '<strong>Billetes Dispensados:</strong><br>';
+                for (const valor in billetes) {
+                    if (billetes[valor] > 0) {
+                        html += `${billetes[valor]} x $${valor}<br>`;
+                    }
+                }
+                resultadoDiv.innerHTML = html;
+            }
+
+            function mostrarError(mensaje) {
+                resultadoDiv.classList.add('hidden');
+                errorDiv.classList.remove('hidden');
+                errorDiv.textContent = mensaje;
+            }
+        });
+    </script>
+</body>
+</html>
+

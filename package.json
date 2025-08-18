@@ -1,0 +1,21 @@
+{
+  "name": "cajero-github-actions",
+  "version": "1.0.0",
+  "description": "Un simple simulador de cajero automático para demostración de CI/CD.",
+  "main": "index.js",
+  "scripts": {
+      "start": "node index.js",
+      "test": "mocha",
+      "ci-test": "mocha --reporter mocha-junit-reporter --reporter-options mochaFile=./junit-report.xml"
+  },
+  "keywords": [],
+  "author": "Reymon Ruiz Reyes",
+  "license": "ISC",
+  "dependencies": {
+      "express": "^4.18.2"
+  },
+  "devDependencies": {
+      "chai": "^4.3.7",
+      "mocha": "^10.2.0"
+  }
+}
